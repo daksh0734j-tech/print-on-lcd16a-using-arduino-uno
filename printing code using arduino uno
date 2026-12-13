@@ -1,0 +1,18 @@
+#include <LiquidCrystal.h>
+
+// LiquidCrystal(RS, E, D4, D5, D6, D7)
+LiquidCrystal lcd(12, 11, 5, 4, 3, 2);
+
+void setup() {
+  lcd.begin(16, 2);          // 16 columns, 2 rows
+  lcd.setCursor(0, 0);       // column 0, row 0
+  lcd.print("HALA MADRID");
+  lcd.setCursor(0, 1);       // second row
+  lcd.print("Hello world"); // you may print anything you wish....
+}
+
+void loop() {
+  // Scroll the second line text if it is longer than 16 chars
+  lcd.scrollDisplayLeft();
+  delay(400);
+}
